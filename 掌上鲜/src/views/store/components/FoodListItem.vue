@@ -1,0 +1,74 @@
+<template>
+  <div class="content-item">
+    <div class="left">
+      <img :src="item.pic" />
+    </div>
+    <div class="text">
+      <div class="title">{{ item.title }}</div>
+      <van-icon
+        name="add-o"
+        v-if="item.add"
+        style="
+          color: red;
+          font-size: 20px;
+          position: absolute;
+          padding-top: 8px;
+          padding-left: 70px;
+        "
+        @click="handleAdd(item.id)"
+      />
+      <van-stepper
+        v-else
+        style="padding-top: 8px"
+        v-model="item.num"
+        @change="handleChange"
+        :name="item.id"
+      />
+    </div>
+    <div class="price">￥{{ item.price }}</div>
+  </div>
+</template>
+
+<script>
+export default {
+  props: ["item", "handleAdd", "handleChange"],
+};
+</script>
+
+<style lang="less" scoped>
+.content-item {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 10px;
+  .price {
+    font-size: 16px;
+    font-weight: 600;
+  }
+  .left {
+    // display: flex;
+    // align-items: center;
+    // // flex: 1;
+    img {
+      margin-left: 10px;
+      width: 60px;
+      height: 60px;
+      margin-right: 10px;
+      border-radius: 10px;
+    }
+    .text {
+      display: flex;
+      flex-flow: column;
+      justify-content: space-between;
+      height: 100%;
+      position: relative;
+      flex: 1;
+      .title {
+        font-size: 16px;
+      }
+    }
+  }
+  .price {
+    padding-left: 6px;
+  }
+}
+</style>
